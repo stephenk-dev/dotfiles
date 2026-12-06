@@ -90,10 +90,10 @@
             "keyColor": "{{colors.secondary.default.hex}}"
         },*/
         {
-            "type": "command",
+            "type": "packages",
             "key": "│ ├󰏗 ",
             "keyColor": "{{colors.secondary.default.hex}}",
-						"text": "./pkgcount.bash"
+						"format": "{pacman} pacman, {flatpak-all} flatpak"
 				},
 				{
             "type": "shell",
