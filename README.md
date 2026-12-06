@@ -1,2 +1,2 @@
 ## Current Status
-file:///home/stephenk/Pictures/Status.png
+file://Pictures/Status.png
