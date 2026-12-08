@@ -91,15 +91,10 @@
         },*/
         {
             "type": "packages",
-            "key": "│ ├󰏗 ",
+            "key": "└ └󰏗 ",
             "keyColor": "#3cb371",
 						"format": "pacman ({pacman}), flatpak ({flatpak-all})"
 				},
-				{
-            "type": "shell",
-            "key": "└ └󰞷 ",
-            "keyColor": "#3cb371"
-        },
         {
             "type": "wm",
 						"format": "{pretty-name}",
@@ -120,7 +115,12 @@
         {
             "type": "lm",
 						"format": "{pretty-name}",
-            "key": "│ └󰍁 ",
+            "key": "│ ├󰍁 ",
+            "keyColor": "#3cb371"
+        },
+				{
+            "type": "shell",
+            "key": "│ └󰞷 ",
             "keyColor": "#3cb371"
         },
         {
