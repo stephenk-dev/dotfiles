@@ -1,7 +1,7 @@
 [[plugin.deps]]
 use = "boydaihungst/mediainfo"
-rev = "f1cec0b"
-hash = "fd9312e974c63438b1f8737711462d52"
+rev = "f6e4760"
+hash = "45f41d67cf4a0b0943c590a9dfd67b85"
 
 [[plugin.deps]]
 use = "AnirudhG07/rich-preview"
@@ -27,6 +27,11 @@ hash = "c2f4f4aca257dcceafa9e3b828dbf1c9"
 use = "yazi-rs/plugins:piper"
 rev = "1ef5fe0"
 hash = "d1e0499cae5f3aeb628c267616d4b682"
+
+[[plugin.deps]]
+use = "mickmcq/epub"
+rev = "d528ba4"
+hash = "21f60daf9ee66cbeea486194eca3787c"
 
 [[flavor.deps]]
 use = "Chromium-3-Oxide/everforest-medium"
