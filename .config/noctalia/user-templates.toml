@@ -19,6 +19,10 @@ post_hook = "niri msg action reload-config"
 input_path = "~/.config/fastfetch/configTemplate.jsonc"
 output_path = "~/.config/fastfetch/config.jsonc"
 
+[theme.templates.user.extendedfastfetch]
+input_path = "~/.config/fastfetch/extendedConfigTemplate.jsonc"
+output_path = "~/.config/fastfetch/extendedConfig.jsonc"
+
 [theme.templates.user.atuin]
 input_path = "~/.config/atuin/themes/template.toml"
 output_path = "~/.config/atuin/themes/noctalia.toml"
