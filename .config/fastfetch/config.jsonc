@@ -93,7 +93,7 @@
             "type": "packages",
             "key": "│ ├󰏗 ",
             "keyColor": "#3cb371",
-						"format": "{pacman} pacman, {flatpak-all} flatpak"
+						"format": "pacman ({pacman}), flatpak ({flatpak-all})"
 				},
 				{
             "type": "shell",
