@@ -1,0 +1,2195 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    // Showcase config: every module, with every key the schema allows set on it (fastfetch 2.72.0 schema).
+    // Per-module comments list the {format} variables available. Edit/delete freely.
+    "logo": { "type": "none", "padding": { "top": 1, "left": 1, "right": 3 }, "color": { "1": "38;2;239;155;39", "2": "38;2;60;179;113" } },
+    "display": {
+        "key": { "type": "both", "width": 18 },
+        "separator": " ➜ ",
+        "color": { "keys": "38;2;239;155;39", "output": "white", "separator": "38;2;108;130;196" },
+        "percent": { "type": 3, "ndigits": 0, "color": { "green": "38;2;60;179;113", "yellow": "38;2;239;155;39", "red": "red" } },
+        "bar": { "char": { "elapsed": "■", "total": "-" }, "width": 12 },
+        "temp": { "unit": "C" }
+    },
+    "modules": [
+        // ── title: Print the title, including your username and hostname
+        //    format vars: user-name, host-name, home-dir, exe-path, user-shell, user-name-colored,
+        //    format vars: at-symbol-colored, host-name-colored, full-user-name, user-id, pid, cwd
+        {
+            "type": "title",
+            "fqdn": false,
+            "color": {
+                "user": "38;2;239;155;39",
+                "at": "white",
+                "host": "38;2;60;179;113"
+            },
+            "key": "Title",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰀄",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{user-name} · {host-name} · {home-dir} · {exe-path} · {user-shell} · {user-name-colored}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── separator: Print a separator line
+        {
+            "type": "separator",
+            "string": "─",
+            "outputColor": "38;2;239;155;39",
+            "times": 40,
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── os: Print the OS or Linux distribution name and version
+        //    format vars: sysname, name, pretty-name, id, id-like, variant, variant-id, version,
+        //    format vars: version-id, codename, build-id, arch, kernel-release
+        {
+            "type": "os",
+            "key": "OS",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰣇",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{sysname} · {name} · {pretty-name} · {id} · {id-like} · {variant}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── host: Print your computer's product name
+        //    format vars: family, name, version, sku, vendor, serial, uuid
+        {
+            "type": "host",
+            "key": "Host",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰌢",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{family} · {name} · {version} · {sku} · {vendor} · {serial}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── board: Print motherboard name and other information
+        //    format vars: name, vendor, version, serial
+        {
+            "type": "board",
+            "key": "Board",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰾲",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {vendor} · {version} · {serial}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── bios: Print first-stage bootloader information (name, version, release date, etc.)
+        //    format vars: date, release, vendor, version, type
+        {
+            "type": "bios",
+            "key": "BIOS",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰍛",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{date} · {release} · {vendor} · {version} · {type}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── bootmgr: Print second-stage bootloader information (name, firmware, etc.)
+        //    format vars: name, firmware-path, firmware-name, secure-boot, order
+        {
+            "type": "bootmgr",
+            "key": "Boot Manager",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰋊",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {firmware-path} · {firmware-name} · {secure-boot} · {order}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── chassis: Print chassis type information (desktop, laptop, etc.)
+        //    format vars: type, vendor, version, serial
+        {
+            "type": "chassis",
+            "key": "Chassis",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰟀",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{type} · {vendor} · {version} · {serial}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── kernel: Print system kernel version
+        //    format vars: sysname, release, version, arch, page-size
+        {
+            "type": "kernel",
+            "key": "Kernel",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{sysname} · {release} · {version} · {arch} · {page-size}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── initsystem: Print init system (pid 1) name and version
+        //    format vars: name, exe, version, pid
+        {
+            "type": "initsystem",
+            "key": "Init System",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰐥",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {exe} · {version} · {pid}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── uptime: Print how long the system has been running
+        //    format vars: days, hours, minutes, seconds, milliseconds, boot-time, years, days-of-
+        //    format vars: year, years-fraction, formatted
+        {
+            "type": "uptime",
+            "key": "Uptime",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰅐",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{days} · {hours} · {minutes} · {seconds} · {milliseconds} · {boot-time}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── loadavg: Print system load averages
+        //    format vars: loadavg1, loadavg2, loadavg3
+        {
+            "type": "loadavg",
+            "ndigits": 2,
+            "compact": true,
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": [
+                    "bar",
+                    "num-color"
+                ]
+            },
+            "key": "Load Avg",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰊚",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{loadavg1} · {loadavg2} · {loadavg3}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── processes: Print the number of running processes and threads
+        //    format vars: result, threads
+        {
+            "type": "processes",
+            "countKprocs": false,
+            "key": "Processes",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰍛",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{result} · {threads}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── packages: List installed package managers and count of installed packages
+        //    format vars: am-system, am-user, appimage, apk, brew, brew-cask, cards, choco, crux,
+        //    format vars: dpkg, emerge, eopkg, flatpak-system, flatpak-user, guix-home, guix-
+        //    format vars: system, guix-user, hpkg-system, hpkg-user, install-release, kiss,
+        //    format vars: linglong, lpkg, lpkgbuild, macports, mport, moss, nix-default, nix-
+        //    format vars: system, nix-user, opkg, pacman, pacman-branch, pacstall, paludis, pisi,
+        //    format vars: pkg, pkgsrc, pkgtool, porg, rpm, rum, scoop-global, scoop-user, snap,
+        //    format vars: soar, sorcery, winget, xbps, brew-all, flatpak-all, guix-all, hpkg-all,
+        //    format vars: nix-all, all
+        {
+            "type": "packages",
+            "disabled": [
+                "nix",
+                "guix",
+                "brew"
+            ],
+            "combined": false,
+            "key": "Packages",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰏗",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{am-system} · {am-user} · {appimage} · {apk} · {brew} · {brew-cask}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── shell: Print the current shell name and version
+        //    format vars: process-name, exe, exe-name, version, pid, pretty-name, exe-path, tty
+        {
+            "type": "shell",
+            "key": "Shell",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{process-name} · {exe} · {exe-name} · {version} · {pid} · {pretty-name}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── editor: Print information about the default editor (`$VISUAL` or `$EDITOR`)
+        //    format vars: type, name, exe-name, path, version
+        {
+            "type": "editor",
+            "key": "Editor",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰷈",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{type} · {name} · {exe-name} · {path} · {version}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── terminal: Print the current terminal name and version
+        //    format vars: process-name, exe, exe-name, pid, pretty-name, version, exe-path, tty
+        {
+            "type": "terminal",
+            "key": "Terminal",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{process-name} · {exe} · {exe-name} · {pid} · {pretty-name} · {version}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── terminalfont: Print the font name and size used by the current terminal
+        //    format vars: combined, name, size, styles
+        {
+            "type": "terminalfont",
+            "key": "Terminal Font",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰛖",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{combined} · {name} · {size} · {styles}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── terminalsize: Print the current terminal size
+        //    format vars: rows, columns, width, height
+        {
+            "type": "terminalsize",
+            "key": "Terminal Size",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰩨",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{rows} · {columns} · {width} · {height}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── terminaltheme: Print the current terminal theme (foreground and background colors)
+        //    format vars: fg-color, fg-type, bg-color, bg-type
+        {
+            "type": "terminaltheme",
+            "key": "Terminal Theme",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰏘",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{fg-color} · {fg-type} · {bg-color} · {bg-type}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── users: Print users who are currently logged in
+        //    format vars: name, host-name, session-name, client-ip, login-time, days, hours,
+        //    format vars: minutes, seconds, milliseconds, years, days-of-year, years-fraction
+        {
+            "type": "users",
+            "compact": false,
+            "myselfOnly": false,
+            "key": "Users",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰀄",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {host-name} · {session-name} · {client-ip} · {login-time} · {days}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── locale: Print system locale name
+        //    format vars: result
+        {
+            "type": "locale",
+            "key": "Locale",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰗊",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{result}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── datetime: Print the current date and time
+        //    format vars: year, year-short, month, month-pretty, month-name, month-name-short,
+        //    format vars: week, weekday, weekday-short, day-in-year, day-in-month, day-in-week,
+        //    format vars: hour, hour-pretty, hour-12, hour-12-pretty, minute, minute-pretty,
+        //    format vars: second, second-pretty, offset-from-utc, timezone-name, day-pretty, am-pm
+        {
+            "type": "datetime",
+            "key": "Datetime",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰃰",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{year} · {year-short} · {month} · {month-pretty} · {month-name} · {month-name-short}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── version: Print the Fastfetch version and build information
+        //    format vars: project-name, version, version-tweak, build-type, sysname, arch, cmake-
+        //    format vars: built-type, compile-time, compiler, libc
+        {
+            "type": "version",
+            "key": "Version",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰋼",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{project-name} · {version} · {version-tweak} · {build-type} · {sysname} · {arch}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── break: Print an empty line
+        {
+            "type": "break",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── de: Print desktop environment name
+        //    format vars: process-name, pretty-name, version
+        {
+            "type": "de",
+            "key": "Desktop Env",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰧨",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{process-name} · {pretty-name} · {version}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── wm: Print the window manager name and version
+        //    format vars: process-name, pretty-name, protocol-name, plugin-name, version
+        {
+            "type": "wm",
+            "detectPlugin": true,
+            "key": "WM",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰖲",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{process-name} · {pretty-name} · {protocol-name} · {plugin-name} · {version}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── wmtheme: Print the current window manager theme
+        //    format vars: result
+        {
+            "type": "wmtheme",
+            "key": "WM Theme",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰉼",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{result}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── lm: Print login manager (desktop manager) name and version
+        //    format vars: service, pretty-name, version
+        {
+            "type": "lm",
+            "key": "Login Manager",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰍂",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{service} · {pretty-name} · {version}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── theme: Print the current desktop environment theme
+        //    format vars: theme1, theme2
+        {
+            "type": "theme",
+            "key": "Theme",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰉼",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{theme1} · {theme2}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── icons: Print icon style name
+        //    format vars: icons1, icons2
+        {
+            "type": "icons",
+            "key": "Icons",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰀻",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{icons1} · {icons2}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── font: Print system font names
+        //    format vars: font1, font2, font3, font4, combined
+        {
+            "type": "font",
+            "key": "Font",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰛖",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{font1} · {font2} · {font3} · {font4} · {combined}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── cursor: Print cursor style name
+        //    format vars: theme, size
+        {
+            "type": "cursor",
+            "key": "Cursor",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰇀",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{theme} · {size}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── wallpaper: Print the file path of the current wallpaper
+        //    format vars: file-name, full-path
+        {
+            "type": "wallpaper",
+            "key": "Wallpaper",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰸉",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{file-name} · {full-path}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── display: Print display resolutions, refresh rates, etc.
+        //    format vars: width, height, refresh-rate, scaled-width, scaled-height, name, type,
+        //    format vars: rotation, is-primary, physical-width, physical-height, inch, ppi, bit-
+        //    format vars: depth, hdr-enabled, manufacture-year, manufacture-week, serial, platform-
+        //    format vars: api, hdr-compatible, scale-factor, preferred-width, preferred-height,
+        //    format vars: preferred-refresh-rate, dpi
+        {
+            "type": "display",
+            "compactType": "original-with-refresh-rate",
+            "preciseRefreshRate": true,
+            "order": "asc",
+            "key": "Display",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰍹",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{width} · {height} · {refresh-rate} · {scaled-width} · {scaled-height} · {name}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── monitor: Same as Display module, but with a different default output format
+        //    format vars: name, width, height, physical-width, physical-height, inch, ppi,
+        //    format vars: manufacture-year, manufacture-week, serial, refresh-rate, hdr-compatible
+        {
+            "type": "monitor",
+            "key": "Monitor",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰍹",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {width} · {height} · {physical-width} · {physical-height} · {inch}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── brightness: Print the current brightness level of your monitors
+        //    format vars: percentage, name, max, min, current, percentage-bar, is-builtin
+        {
+            "type": "brightness",
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": 3
+            },
+            "ddcciSleep": 10,
+            "compact": true,
+            "key": "Brightness",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰃟",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{percentage} · {name} · {max} · {min} · {current} · {percentage-bar}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── break: Print an empty line
+        {
+            "type": "break",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── cpu: Print CPU name, frequency, etc.
+        //    format vars: name, vendor, cores-physical, cores-logical, cores-online, freq-base,
+        //    format vars: freq-max, temperature, core-types, packages, march, numa-nodes, code-
+        //    format vars: name, technology
+        {
+            "type": "cpu",
+            "temp": {
+                "green": 50,
+                "yellow": 75
+            },
+            "tempSensor": "",
+            "showPeCoreCount": true,
+            "key": "CPU",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰻠",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {vendor} · {cores-physical} · {cores-logical} · {cores-online} · {freq-base}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── cpucache: Print CPU cache sizes
+        //    format vars: result, sum, level
+        {
+            "type": "cpucache",
+            "compact": true,
+            "key": "CPU Cache",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰓅",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{result} · {sum}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── cpuusage: Print CPU usage. Collecting data takes some time
+        //    format vars: avg, max, max-index, min, min-index, avg-bar, max-bar, min-bar
+        {
+            "type": "cpuusage",
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": 3
+            },
+            "separate": false,
+            "waitTime": 200,
+            "key": "CPU Usage",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰾆",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{avg} · {max} · {max-index} · {min} · {min-index} · {avg-bar}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── gpu: Print GPU names, memory sizes, types, etc.
+        //    format vars: vendor, name, driver, temperature, core-count, type, dedicated-total,
+        //    format vars: dedicated-used, shared-total, shared-used, platform-api, frequency,
+        //    format vars: index, dedicated-percentage-num, dedicated-percentage-bar, shared-
+        //    format vars: percentage-num, shared-percentage-bar, core-usage-num, core-usage-bar,
+        //    format vars: memory-type, pcie-max-speed, pcie-curr-speed
+        {
+            "type": "gpu",
+            "temp": {
+                "green": 50,
+                "yellow": 75
+            },
+            "driverSpecific": true,
+            "detectionMethod": "auto",
+            "hideType": "none",
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": [
+                    "num",
+                    "bar"
+                ]
+            },
+            "key": "GPU",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰢮",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{vendor} · {name} · {driver} · {temperature} · {core-count} · {type}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── memory: Print system memory usage information
+        //    format vars: used, total, percentage, percentage-bar
+        {
+            "type": "memory",
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": 9
+            },
+            "key": "Memory",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰍛",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{used} · {total} · {percentage} · {percentage-bar}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── physicalmemory: Print system physical memory devices
+        //    format vars: bytes, size, max-speed, running-speed, type, form-factor, locator,
+        //    format vars: vendor, serial, part-number, is-ecc-enabled, is-installed
+        {
+            "type": "physicalmemory",
+            "showEmptySlots": false,
+            "key": "Physical Memory",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰍛",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{bytes} · {size} · {max-speed} · {running-speed} · {type} · {form-factor}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── swap: Print swap (paging file) space usage
+        //    format vars: used, total, percentage, percentage-bar, name
+        {
+            "type": "swap",
+            "separate": false,
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": 3
+            },
+            "key": "Swap",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰾴",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{used} · {total} · {percentage} · {percentage-bar} · {name}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── opengl: Print the highest OpenGL version supported by the GPU
+        //    format vars: version, renderer, vendor, slv, library
+        {
+            "type": "opengl",
+            "library": "auto",
+            "key": "OpenGL",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰢮",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{version} · {renderer} · {vendor} · {slv} · {library}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── opencl: Print the highest OpenCL version supported by the GPU
+        //    format vars: version, name, vendor
+        {
+            "type": "opencl",
+            "key": "OpenCL",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰢮",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{version} · {name} · {vendor}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── vulkan: Print the highest Vulkan version supported by the GPU
+        //    format vars: driver, api-version, conformance-version, instance-version
+        {
+            "type": "vulkan",
+            "key": "Vulkan",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰢮",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{driver} · {api-version} · {conformance-version} · {instance-version}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── codec: Print hardware video acceleration codec types (decode / encode)
+        //    format vars: gpu, direction, types, platform-api
+        {
+            "type": "codec",
+            "splitGPU": false,
+            "useVulkan": false,
+            "showType": "both",
+            "key": "Codec",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰕧",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{gpu} · {direction} · {types} · {platform-api}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── tpm: Print information about the Trusted Platform Module (TPM) security device
+        //    format vars: version, description
+        {
+            "type": "tpm",
+            "key": "TPM",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰌾",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{version} · {description}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── break: Print an empty line
+        {
+            "type": "break",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── disk: Print partitions, space usage, file system, etc.
+        //    format vars: size-used, size-total, size-percentage, files-used, files-total, files-
+        //    format vars: percentage, is-external, is-hidden, filesystem, name, is-readonly,
+        //    format vars: create-time, size-percentage-bar, files-percentage-bar, days, hours,
+        //    format vars: minutes, seconds, milliseconds, mountpoint, mount-from, years, days-of-
+        //    format vars: year, years-fraction, size-free, bytes-used, bytes-total
+        {
+            "type": "disk",
+            "folders": [
+                "/",
+                "/home"
+            ],
+            "hideFolders": [
+                "/boot",
+                "/efi",
+                "/var/log"
+            ],
+            "hideFS": [
+                "tmpfs",
+                "devtmpfs"
+            ],
+            "showRegular": true,
+            "showExternal": true,
+            "showHidden": false,
+            "showSubvolumes": true,
+            "showReadOnly": false,
+            "showUnknown": false,
+            "useAvailable": false,
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": [
+                    "bar",
+                    "num-color"
+                ]
+            },
+            "key": "Disk",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰋊",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{size-used} · {size-total} · {size-percentage} · {files-used} · {files-total} · {files-percentage}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── physicaldisk: Print physical disk information
+        //    format vars: size, name, interconnect, dev-path, serial, physical-type, removable-
+        //    format vars: type, readonly-type, revision, temperature, health, percent-used,
+        //    format vars: available-spare, critical-warning
+        {
+            "type": "physicaldisk",
+            "namePrefix": "",
+            "hideVirtual": true,
+            "hideUnused": true,
+            "temp": {
+                "green": 50,
+                "yellow": 75
+            },
+            "health": true,
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": 3
+            },
+            "key": "Physical Disk",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰋊",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{size} · {name} · {interconnect} · {dev-path} · {serial} · {physical-type}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── diskio: Print physical disk I/O throughput
+        //    format vars: size-read, size-written, name, dev-path, bytes-read, bytes-written, read-
+        //    format vars: count, write-count
+        {
+            "type": "diskio",
+            "namePrefix": "",
+            "detectTotal": false,
+            "waitTime": 250,
+            "key": "Disk I/O",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰋊",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{size-read} · {size-written} · {name} · {dev-path} · {bytes-read} · {bytes-written}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── btrfs: Print Linux BTRFS volumes
+        //    format vars: name, uuid, devices, features, used, allocated, total, used-percentage,
+        //    format vars: allocated-percentage, used-percentage-bar, allocated-percentage-bar,
+        //    format vars: node-size, sector-size
+        {
+            "type": "btrfs",
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": 9
+            },
+            "key": "Btrfs",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰋊",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {uuid} · {devices} · {features} · {used} · {allocated}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── zpool: Print ZFS storage pools
+        //    format vars: name, guid, state, size-used, size-allocated, size-total, used-
+        //    format vars: percentage, allocated-percentage, frag-percentage, used-percentage-bar,
+        //    format vars: allocated-percentage-bar, frag-percentage-bar, is-readonly
+        {
+            "type": "zpool",
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": [
+                    "bar",
+                    "num-color"
+                ]
+            },
+            "key": "ZFS Pool",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰋊",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {guid} · {state} · {size-used} · {size-allocated} · {size-total}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── break: Print an empty line
+        {
+            "type": "break",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── localip: List local IP addresses (IPv4 or IPv6), MAC addresses, etc.
+        //    format vars: ipv4, ipv6, mac, ifname, is-default-route, mtu, speed, flags
+        {
+            "type": "localip",
+            "showIpv4": true,
+            "showIpv6": "gua",
+            "showSpeed": true,
+            "showMtu": true,
+            "showMac": true,
+            "showLoop": false,
+            "showPrefixLen": true,
+            "showAllIps": true,
+            "showFlags": false,
+            "compact": false,
+            "namePrefix": "",
+            "defaultRouteOnly": true,
+            "key": "Local IP",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰩟",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{ipv4} · {ipv6} · {mac} · {ifname} · {is-default-route} · {mtu}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── publicip: Print your public IP address and related information
+        //    format vars: ip, location
+        {
+            "type": "publicip",
+            "url": "",
+            "timeout": 1000,
+            "ipv6": false,
+            "key": "Public IP",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰩠",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{ip} · {location}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── dns: Print configured DNS servers
+        //    format vars: result
+        {
+            "type": "dns",
+            "showType": "both",
+            "key": "DNS",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰇖",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{result}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── netio: Print network I/O throughput
+        //    format vars: rx-size, tx-size, ifname, is-default-route, rx-bytes, tx-bytes, rx-
+        //    format vars: packets, tx-packets, rx-errors, tx-errors, rx-drops, tx-drops
+        {
+            "type": "netio",
+            "namePrefix": "",
+            "defaultRouteOnly": true,
+            "detectTotal": false,
+            "waitTime": 250,
+            "key": "Network I/O",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰛳",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{rx-size} · {tx-size} · {ifname} · {is-default-route} · {rx-bytes} · {tx-bytes}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── wifi: Print connected Wi-Fi info (SSID, connection and security protocol)
+        //    format vars: inf-desc, inf-status, status, ssid, bssid, protocol, signal-quality, rx-
+        //    format vars: rate, tx-rate, security, signal-quality-bar, channel, channel-width, band
+        {
+            "type": "wifi",
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": [
+                    "num",
+                    "bar"
+                ]
+            },
+            "key": "Wi-Fi",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰖩",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{inf-desc} · {inf-status} · {status} · {ssid} · {bssid} · {protocol}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── bluetooth: List connected Bluetooth devices
+        //    format vars: name, address, type, device-type, battery-percentage, battery-percentage-
+        //    format vars: bar, signal-quality, signal-quality-bar, connected
+        {
+            "type": "bluetooth",
+            "showDisconnected": true,
+            "showType": "both",
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": 9
+            },
+            "key": "Bluetooth",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰂯",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {address} · {type} · {device-type} · {battery-percentage} · {battery-percentage-bar}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── bluetoothradio: List Bluetooth radios (supported versions, vendors, etc.)
+        //    format vars: name, address, lmp-version, lmp-subversion, version, vendor,
+        //    format vars: discoverable, connectable
+        {
+            "type": "bluetoothradio",
+            "key": "Bluetooth Radio",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰂱",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {address} · {lmp-version} · {lmp-subversion} · {version} · {vendor}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── break: Print an empty line
+        {
+            "type": "break",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── sound: Print sound devices, volume levels, etc.
+        //    format vars: is-main, is-active, name, volume-percentage, identifier, volume-
+        //    format vars: percentage-bar, platform-api
+        {
+            "type": "sound",
+            "soundType": "main",
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": [
+                    "num",
+                    "bar"
+                ]
+            },
+            "key": "Sound",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰕾",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{is-main} · {is-active} · {name} · {volume-percentage} · {identifier} · {volume-percentage-bar}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── media: Print the name of the currently playing song
+        //    format vars: combined, title, artist, album, status, progress, progress-num, progress-
+        //    format vars: bar, player-name, player-id, url
+        {
+            "type": "media",
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": 9
+            },
+            "key": "Media",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰎆",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{combined} · {title} · {artist} · {album} · {status} · {progress}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── player: Print the music player name that is currently active
+        //    format vars: player, name, id, url
+        {
+            "type": "player",
+            "key": "Player",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰝚",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{player} · {name} · {id} · {url}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── camera: Print available cameras
+        //    format vars: name, vendor, colorspace, id, width, height
+        {
+            "type": "camera",
+            "key": "Camera",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰄀",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {vendor} · {colorspace} · {id} · {width} · {height}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── keyboard: List connected keyboards
+        //    format vars: name, serial
+        {
+            "type": "keyboard",
+            "ignores": [
+                "Virtual"
+            ],
+            "key": "Keyboard",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰌌",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {serial}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── mouse: List connected mice
+        //    format vars: name, serial
+        {
+            "type": "mouse",
+            "ignores": [
+                "Virtual"
+            ],
+            "key": "Mouse",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰍽",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {serial}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── gamepad: List connected gamepads
+        //    format vars: name, serial, battery-percentage, battery-percentage-bar
+        {
+            "type": "gamepad",
+            "ignores": [
+                "Virtual"
+            ],
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": [
+                    "bar",
+                    "num-color"
+                ]
+            },
+            "key": "Gamepad",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰊖",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {serial} · {battery-percentage} · {battery-percentage-bar}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── battery: Print battery information
+        //    format vars: manufacturer, model-name, technology, capacity, status, temperature,
+        //    format vars: cycle-count, serial, manufacture-date, capacity-bar, time-days, time-
+        //    format vars: hours, time-minutes, time-seconds, time-formatted
+        {
+            "type": "battery",
+            "temp": {
+                "green": 50,
+                "yellow": 75
+            },
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": 3
+            },
+            "key": "Battery",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰁹",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{manufacturer} · {model-name} · {technology} · {capacity} · {status} · {temperature}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── poweradapter: Print power adapter name and charging watts
+        //    format vars: watts, name, manufacturer, model-name, description, serial
+        {
+            "type": "poweradapter",
+            "key": "Power Adapter",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰚥",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{watts} · {name} · {manufacturer} · {model-name} · {description} · {serial}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── break: Print an empty line
+        {
+            "type": "break",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── weather: Print weather information
+        //    format vars: result
+        {
+            "type": "weather",
+            "location": "",
+            "timeout": 1000,
+            "outputFormat": "%t+-+%C+(%l)",
+            "key": "Weather",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰖐",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{result}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── top: Print processes with the highest CPU, memory, disk I/O usage, latest start time or thread count
+        //    format vars: name, pid, cpu, mem, disk-read, disk-write, threads, cpu-percentage, mem-
+        //    format vars: formatted, disk-read-formatted, disk-write-formatted
+        {
+            "type": "top",
+            "sort": "cpu",
+            "showTypes": [
+                "cpu",
+                "memory"
+            ],
+            "processes": 5,
+            "waitTime": 250,
+            "compact": false,
+            "percent": {
+                "green": 40,
+                "yellow": 75,
+                "type": 3
+            },
+            "key": "Top",
+            "keyColor": "38;2;60;179;113",
+            "keyIcon": "󰄪",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{name} · {pid} · {cpu} · {mem} · {disk-read} · {disk-write}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── command: Run custom shell scripts
+        //    format vars: result
+        {
+            "type": "command",
+            "shell": "/bin/sh",
+            "param": "-c",
+            "text": "echo \"$USER on $(uname -sr)\"",
+            "useOutput": "stdout",
+            "parallel": true,
+            "splitLines": false,
+            "key": "Command",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "{result}",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── custom: Print a custom string, with or without key
+        {
+            "type": "custom",
+            "key": "Custom",
+            "keyColor": "38;2;239;155;39",
+            "keyIcon": "󰏫",
+            "keyWidth": 18,
+            "outputColor": "white",
+            "format": "Every key on every module  ✦",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── logo: Query built-in logo for JSON output
+        {
+            "type": "logo",
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        },
+        // ── colors: Display the terminal's 16-color palette
+        {
+            "type": "colors",
+            "symbol": "circle",
+            "paddingLeft": 0,
+            "block": {
+                "width": 3,
+                "range": [
+                    0,
+                    15
+                ]
+            },
+            "brightness": "default",
+            "key": "Colors",
+            "keyColor": "38;2;108;130;196",
+            "keyIcon": "󰏘",
+            "keyWidth": 18,
+            "condition": {
+                "system": [
+                    "Linux",
+                    "FreeBSD"
+                ],
+                "!system": "Windows",
+                "arch": [
+                    "x86_64",
+                    "aarch64"
+                ],
+                "!arch": "riscv",
+                "succeeded": null
+            }
+        }
+    ]
+}
