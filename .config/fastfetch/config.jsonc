@@ -60,7 +60,8 @@
 				},
         {
             "type": "disk",
-            "key": "├󰋊 ",
+            "key": "├󰋊{?index}{index}{?}{/index} {/}",
+						"format": "{name}{?size-used}{?size-total} | {size-used} / {size-total}{?}{?}{?size-percentage} ({size-percentage})",
             "keyColor": "#ef9b27"
         },
 				{
@@ -80,7 +81,7 @@
 				{
             "type": "os",
 						"format": "{name}",
-            "key": "  OS",
+            "key": " OS ",
             "keyColor": "#3cb371"
 				},
         {
@@ -98,14 +99,28 @@
             "type": "packages",
             "key": "└ └󰏗 ",
             "keyColor": "#3cb371",
-						"format": "pacman ({pacman}), flatpak ({flatpak-all})"
-				},
-        {
-            "type": "wm",
-						"format": "{pretty-name}",
-            "key": "󰧨  WM",
+						"format": "Pacman ({pacman}), Flatpak ({flatpak-all})"
+				},				
+				{
+            "type": "de",
+						"format": "{pretty-name}{?version} {version}{?}",
+            "key": "󰧨 DE ",
             "keyColor": "#3cb371"
         },
+      	{
+            "type": "wm",
+            "key": "│ ├󰖲 ",
+            "keyColor": "#3cb371",
+						"condition": { "succeeded": true },
+						"format": "{protocol-name}"
+        },
+				{
+            "type": "wm",
+            "key": "󰧨 WM ",
+            "keyColor": "#3cb371",
+						"condition": { "succeeded": false },
+						"format": "{pretty-name}{?version} {version}{?}{?protocol-name} ({protocol-name}){?}"
+				},
         {
             "type": "wmtheme",
             "key": "│ ├󰉦 ",

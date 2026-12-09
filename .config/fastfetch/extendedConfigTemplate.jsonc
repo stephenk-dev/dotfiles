@@ -18,7 +18,7 @@
     "modules": [
 				{
 					"type": "custom",
-					"format": "\u001b[90m╭──────────────────────────────────────User──────────────────────────────────────╮"
+					"format": "\u001b[90m╭──────────────────────────────────────────────────────User──────────────────────────────────────────────────────╮"
 				},
 				{
 					"type": "title",
@@ -27,24 +27,23 @@
 				},
 				{
           "type": "custom",
-          "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────╯"
+          "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"
         },
         "break",
         {
             "type": "custom",
-            "format": "\u001b[90m╭────────────────────────────────────Hardware────────────────────────────────────╮"
+            "format": "\u001b[90m╭────────────────────────────────────────────────────Hardware────────────────────────────────────────────────────╮"
         },
 				{
             "type": "cpu",
-						"tempSensor": "",
-						"format": "{name}{?freq-base} | {freq-base}{?}{?cores-physical} | {cores-physical} cores{?}{?temperature} | {temperature}{?}",
+						"format": "{name}{?cores-physical} | {cores-physical} cores{?}{?core-types} | {core-types} threads{?}{?freq-base} | {freq-base}{?}{?temperature} | {temperature}{?}",
             "key": "├ ",
             "keyColor": "{{colors.primary.default.hex}}"
         },
         {
             "type": "gpu",
             "driverSpecific": true,
-						"format": "{name}{?frequency} | {frequency}{?}{?core-count} | {core-count} cores{?}{?dedicated-total} | {dedicated-total}{?}{?driver} | {driver}{?}{?temperature} | {temperature}{?}{?type} | {type}{?}",
+						"format": "{name}{?core-count} | {core-count} cores{?}{?dedicated-total} | {dedicated-used} / {dedicated-total}{?memory-type} {memory-type}{?} ({dedicated-percentage-num}){?}{?driver} | {driver}{?}{?frequency} | {frequency}{?}{?temperature} | {temperature}{?}{?type} | [{type}]{?}",
             "key": "├󰢮 ",
             "keyColor": "{{colors.primary.default.hex}}"
         },
@@ -54,15 +53,22 @@
             "keyColor": "{{colors.primary.default.hex}}"
         },
 				{
+					"type": "physicalmemory",
+					"format": "{size}{?type}{?max-speed} | {type}-{max-speed}{?}{?}{?form-factor} | {form-factor}{?}{?vendor} | {vendor}{?part-number} {part-number}{?}{?}",
+					"key": "│{index}",
+          "keyColor": "{{colors.primary.default.hex}}"
+				},
+				{
 						"type": "board",
-						"format": "{name}",
+						"format": "{?vendor}{vendor} {?}{name}{?version} {version}{?}",
 						"key": "├󰚗 ",
 						"keyColor": "{{colors.primary.default.hex}}"
 				},
         {
             "type": "disk",
-            "key": "├󰋊 ",
-            "keyColor": "{{colors.primary.default.hex}}"
+            "key": "├󰋊{?index}{index}{?}{/index} {/}",
+            "keyColor": "{{colors.primary.default.hex}}",
+						"format": "{name}{?size-used}{?size-total} | {size-used} / {size-total}{?}{?}{?size-percentage} ({size-percentage}){?}{?filesystem} | {filesystem}{?}{?mountpoint} | Mounted @ {mountpoint}{?}{?mount-from} from {mount-from}{?}"
 						// "unitType": "si"
         },
 				{
@@ -72,7 +78,7 @@
 				},
 				{
 					"type": "monitor",
-					"key": "├󰍹 ",
+					"key": "├󰍹{?index}{index}{?}{/index} {/}",
           "keyColor": "{{colors.primary.default.hex}}",
 					"format": "{name}{?width}{?height} | {width}x{height}{?}{?}{?refresh-rate} | {refresh-rate} FPS{?}{?inch} | {inch} inch{?}"
 				},
@@ -91,17 +97,17 @@
 				},
         {
             "type": "custom",
-            "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────╯"
+            "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"
         },
         "break",
         {
             "type": "custom",
-            "format": "\u001b[90m╭────────────────────────────────────Software────────────────────────────────────╮"
+            "format": "\u001b[90m╭────────────────────────────────────────────────────Software────────────────────────────────────────────────────╮"
         },
 				{
             "type": "os",
 						"format": "{name}",
-            "key": "  OS",
+            "key": " OS ",
             "keyColor": "{{colors.secondary.default.hex}}"
 				},
         {
@@ -119,7 +125,7 @@
             "type": "packages",
             "key": "│ ├󰏗 ",
             "keyColor": "{{colors.secondary.default.hex}}",
-						"format": "pacman ({pacman}), flatpak ({flatpak-all})"
+						"format": "{?pacman}Pacman ({pacman}), {?}{?flatpak-all}Flatpak ({flatpak-all}), {?}{?snap}Snap ({snap}), {?}{?all}Total ({all}){?}"
 				},
 				{
 					"type": "initsystem",
@@ -130,14 +136,34 @@
 					"type": "bootmgr",
 					"key": "└ └󰊚 ",
           "keyColor": "{{colors.secondary.default.hex}}",
-					"format": "{firmware-name}"
+					"format": "{name}{?firmware-name} | {firmware-name}{?}{?secure-boot} | Secure Boot On{?}{/secure-boot} | Secure Boot Off{/}"
+				},				
+				{ 
+					"type": "custom",
+					"format": "└ └",
+          "outputColor": "{{colors.secondary.default.hex}}",
+					"condition": { "succeeded": false }
 				},
-        {
-            "type": "wm",
-						"format": "{pretty-name}{?version} {version}{?}{?protocol-name} ({protocol-name}){?}",
-            "key": "󰧨  WM",
+				{
+            "type": "de",
+						"format": "{pretty-name}{?version} {version}{?}",
+            "key": "󰧨 DE ",
             "keyColor": "{{colors.secondary.default.hex}}"
         },
+      	{
+            "type": "wm",
+            "key": "│ ├󰖲 ",
+            "keyColor": "{{colors.secondary.default.hex}}",
+						"condition": { "succeeded": true },
+						"format": "{protocol-name}"
+        },
+				{
+            "type": "wm",
+            "key": "󰧨 WM ",
+            "keyColor": "{{colors.secondary.default.hex}}",
+						"condition": { "succeeded": false },
+						"format": "{pretty-name}{?version} {version}{?}{?protocol-name} ({protocol-name}){?}"
+				},
         {
             "type": "wmtheme",
             "key": "│ ├󰉦 ",
@@ -151,13 +177,12 @@
         },
 				{
 					"type": "terminalfont",
-					"format": "{name}{?size} {size}pt{?}",
 					"key": "│ ├󰛖 ",
           "keyColor": "{{colors.secondary.default.hex}}"
 				},
         {
             "type": "lm",
-						"format": "{pretty-name}",
+						"format": "{pretty-name}{?version} {version}{?}",
             "key": "│ ├󰍁 ",
             "keyColor": "{{colors.secondary.default.hex}}"
         },				
@@ -179,18 +204,43 @@
 				},
 				{
 					"type": "media",
-					"key": "│ └󰎆 ",
-					"format": "{title} | {artist}",
+					"key": "└ └󰎆 ",
+					"format": "{title}{?artist} | {artist}{?}{?progress} | {progress}{?}{?status} | {status}{?}",
           "keyColor": "{{colors.secondary.default.hex}}"
+				},
+				{ 
+					"type": "custom",
+					"key": "└ └󰝚 ",
+          "keyColor": "{{colors.secondary.default.hex}}",
+					"format": "Nothing playing",
+					"condition": { "succeeded": false }
+				},
+				{
+					"type": "localip",
+					"format": "{?ipv4}{ipv4} (ipv4){?ipv6} | {?}{?}{?ipv6}{ipv6} (ipv6){?}",
+					"key": "󰩟 IP ",
+					"keyColor": "{{colors.secondary.default.hex}}"
+				},
+				{
+					"type": "netio",
+					"format": "{?rx-size}{rx-size} Download{?}{?rx-drops}, {rx-drops} Packets lost{?}{?tx-size} | {tx-size} Upload{?}{?tx-drops}, {tx-drops} Packets lost{?}",
+					"key": "│ ├󰛳 ",
+					"keyColor": "{{colors.secondary.default.hex}}"
+				},
+				{
+					"type": "wifi",
+					"format": "{?ssid}{ssid} ({status} {signal-quality}){?}{/ssid}{status}{/}{?protocol} | {protocol}{?}{?security} | {security}{?}{?band} | {band} bands{?}{?inf-desc} | {inf-desc} {inf-status}{?}",
+					"key": "│ ├󰖩 ",
+					"keyColor": "{{colors.secondary.default.hex}}"
 				},
         {
             "type": "custom",
-            "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────╯"
+            "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"
         },
         "break",
         {
             "type": "custom",
-            "format": "\u001b[90m╭───────────────────────────────Uptime / Age / DT────────────────────────────────╮"
+            "format": "\u001b[90m╭───────────────────────────────────────────────Uptime / Age / DT────────────────────────────────────────────────╮"
         },
         {
             "type": "command",
@@ -201,11 +251,13 @@
         {
             "type": "uptime",
             "key": "├ ›  Uptime   ",
+						"format": "{?years}{years}:{?}{?days}{days}:{?}{?hours}{hours}:{?}{minutes}:{seconds} | Booted @ {boot-time}",
             "keyColor": "{{colors.tertiary.default.hex}}"
         },
         {
             "type": "datetime",
             "key": "├ ›  DateTime ",
+						"format": "{weekday}, {month-name} {day-in-month}, {year}  {hour-12}:{minute-pretty} {am-pm} {timezone-name}",
             "keyColor": "{{colors.tertiary.default.hex}}"
         },
 				{
@@ -216,12 +268,12 @@
 				{
 					"type": "weather",
 					"key": "├ ›  Weather  ",
-					"format": "",
+					"outputFormat": "%t+|+Feels+like+%f+|+%h+humidity+|+%c%C+|+%w+|+%S+Sunrise+%s+Sunset",
           "keyColor": "{{colors.tertiary.default.hex}}"
 				},
         {
             "type": "custom",
-            "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────╯"
+            "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯"
         },
         {
             "type": "colors",
