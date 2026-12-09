@@ -77,16 +77,17 @@
 					"format": "{name}{?width}{?height} | {width}x{height}{?}{?}{?refresh-rate} | {refresh-rate} FPS{?}{?inch} | {inch} inch{?}"
 				},
 				{
-					"type": "chassis",
-					"key": "├󰟀 ",
-          "keyColor": "#ef9b27",
-					"format": "{type}{?vendor} | {vendor}{?}{?version} | {version}{?}"
-				},
-				{
 					"type": "host",
 					"key": "├󰟀 ",
           "keyColor": "#ef9b27",
 					"format": "{?vendor}{vendor} {?}{name}"
+				},
+				{
+					"condition": {"succeeded": false },
+					"type": "chassis",
+					"key": "├󰟀 ",
+          "keyColor": "#ef9b27",
+					"format": "{type}{?vendor} | {vendor}{?}{?version} | {version}{?}"
 				},
         {
             "type": "custom",
@@ -210,6 +211,12 @@
 				{
 					"type": "locale",
 					"key": "├ ›  Locale   ",
+          "keyColor": "#6c82c4"
+				},
+				{
+					"type": "weather",
+					"key": "├ ›  Weather  ",
+					"format": "",
           "keyColor": "#6c82c4"
 				},
         {
