@@ -60,9 +60,13 @@
         {
             "type": "disk",
             "key": "├󰋊 ",
-            "keyColor": "{{colors.primary.default.hex}}",
-						"unitType": "si"
+            "keyColor": "{{colors.primary.default.hex}}"
         },
+				{
+						"type": "battery",
+						"key": "├󰁹 ",
+            "keyColor": "{{colors.primary.default.hex}}"
+				},
         {
             "type": "custom",
             "format": "\u001b[90m╰──────────────────────────────────────────╯"

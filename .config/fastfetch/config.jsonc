@@ -60,9 +60,13 @@
         {
             "type": "disk",
             "key": "├󰋊 ",
-            "keyColor": "#ef9b27",
-						"unitType": "si"
+            "keyColor": "#ef9b27"
         },
+				{
+						"type": "battery",
+						"key": "├󰁹 ",
+            "keyColor": "#ef9b27"
+				},
         {
             "type": "custom",
             "format": "\u001b[90m╰──────────────────────────────────────────╯"

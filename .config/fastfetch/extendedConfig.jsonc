@@ -18,7 +18,7 @@
     "modules": [
 				{
 					"type": "custom",
-					"format": "\u001b[90m╭───────────────────User───────────────────╮"
+					"format": "\u001b[90m╭──────────────────────────────────────User──────────────────────────────────────╮"
 				},
 				{
 					"type": "title",
@@ -27,22 +27,22 @@
 				},
 				{
           "type": "custom",
-          "format": "\u001b[90m╰──────────────────────────────────────────╯"
+          "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────╯"
         },
         "break",
         {
             "type": "custom",
-            "format": "\u001b[90m╭─────────────────Hardware─────────────────╮"
+            "format": "\u001b[90m╭────────────────────────────────────Hardware────────────────────────────────────╮"
         },
 				{
             "type": "cpu",
-						"format": "{name}",
+						"format": "{name}{?freq-base} | {freq-base}{?}{?cores-physical} | {cores-physical} cores{?}{?temperature} | {temperature}{?}",
             "key": "├ ",
             "keyColor": "#ef9b27"
         },
         {
             "type": "gpu",
-						"format": "{name}",
+						"format": "{name}{?frequency} | {frequency}{?}{?core-count} | {core-count} cores{?}{?driver} | {driver}{?}{?temperature} | {temperature}{?}{?type} | {type}{?}",
             "key": "├󰢮 ",
             "keyColor": "#ef9b27"
         },
@@ -60,23 +60,34 @@
         {
             "type": "disk",
             "key": "├󰋊 ",
-            "keyColor": "#ef9b27",
-						"unitType": "si"
+            "keyColor": "#ef9b27"
+						// "unitType": "si"
         },
+				{
+						"type": "battery",
+						"key": "├󰁹 ",
+            "keyColor": "#ef9b27"
+				},
+				{
+					"type": "monitor",
+					"key": "├󰍹 ",
+          "keyColor": "#ef9b27",
+					"format": "{name}{?width}{?height} | {width}x{height}{?}{?}{?refresh-rate} | {refresh-rate} FPS{?}{?inch} | {inch} inch{?}"
+				},
 				{
 					"type": "chassis",
 					"key": "├󰟀 ",
-					"format": "{vendor} · {version} ",
-          "keyColor": "#ef9b27"
+          "keyColor": "#ef9b27",
+					"format": "{type}{?vendor} | {vendor}{?}{?version} | {version}{?}"
 				},
         {
             "type": "custom",
-            "format": "\u001b[90m╰──────────────────────────────────────────╯"
+            "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────╯"
         },
         "break",
         {
             "type": "custom",
-            "format": "\u001b[90m╭─────────────────Software─────────────────╮"
+            "format": "\u001b[90m╭────────────────────────────────────Software────────────────────────────────────╮"
         },
 				{
             "type": "os",
@@ -140,21 +151,31 @@
             "key": "│ ├󰞷 ",
             "keyColor": "#3cb371"
         },
-
 				{
             "type": "editor",
 						"format": "{name}",
-						"key": "│ └󰷈 ",
+						"key": "│ ├󰷈 ",
             "keyColor": "#3cb371"
+				},
+				{
+					"type": "player",
+					"key": "│ ├󰝚 ",
+          "keyColor": "#3cb371"
+				},
+				{
+					"type": "media",
+					"key": "│ └󰎆 ",
+					"format": "{title} | {artist}",
+          "keyColor": "#3cb371"
 				},
         {
             "type": "custom",
-            "format": "\u001b[90m╰──────────────────────────────────────────╯"
+            "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────╯"
         },
         "break",
         {
             "type": "custom",
-            "format": "\u001b[90m╭────────────Uptime / Age / DT─────────────╮"
+            "format": "\u001b[90m╭───────────────────────────────Uptime / Age / DT────────────────────────────────╮"
         },
         {
             "type": "command",
@@ -174,7 +195,7 @@
         },
         {
             "type": "custom",
-            "format": "\u001b[90m╰──────────────────────────────────────────╯"
+            "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────╯"
         },
         {
             "type": "colors",
