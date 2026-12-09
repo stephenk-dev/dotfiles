@@ -42,6 +42,7 @@
         },
         {
             "type": "gpu",
+            "driverSpecific": true,
 						"format": "{name}",
             "key": "├󰢮 ",
             "keyColor": "{{colors.primary.default.hex}}"
