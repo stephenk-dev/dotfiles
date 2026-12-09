@@ -36,13 +36,15 @@
         },
 				{
             "type": "cpu",
+						"tempSensor": "",
 						"format": "{name}{?freq-base} | {freq-base}{?}{?cores-physical} | {cores-physical} cores{?}{?temperature} | {temperature}{?}",
             "key": "├ ",
             "keyColor": "{{colors.primary.default.hex}}"
         },
         {
             "type": "gpu",
-						"format": "{name}{?frequency} | {frequency}{?}{?core-count} | {core-count} cores{?}{?driver} | {driver}{?}{?temperature} | {temperature}{?}{?type} | {type}{?}",
+            "driverSpecific": true,
+						"format": "{name}{?frequency} | {frequency}{?}{?core-count} | {core-count} cores{?}{?dedicated-total} | {dedicated-total}{?}{?driver} | {driver}{?}{?temperature} | {temperature}{?}{?type} | {type}{?}",
             "key": "├󰢮 ",
             "keyColor": "{{colors.primary.default.hex}}"
         },
@@ -80,6 +82,12 @@
           "keyColor": "{{colors.primary.default.hex}}",
 					"format": "{type}{?vendor} | {vendor}{?}{?version} | {version}{?}"
 				},
+				{
+					"type": "host",
+					"key": "├󰟀 ",
+          "keyColor": "{{colors.primary.default.hex}}",
+					"format": "{?vendor}{vendor} {?}{name}"
+				},
         {
             "type": "custom",
             "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────╯"
@@ -97,7 +105,7 @@
 				},
         {
             "type": "kernel",
-						"format": "{release}",
+						"format": "{release}{?arch} {arch}{?}",
             "key": "│ ├ ",
             "keyColor": "{{colors.secondary.default.hex}}"
         },
@@ -125,7 +133,7 @@
 				},
         {
             "type": "wm",
-						"format": "{pretty-name}",
+						"format": "{pretty-name}{?version} {version}{?}{?protocol-name} ({protocol-name}){?}",
             "key": "󰧨  WM",
             "keyColor": "{{colors.secondary.default.hex}}"
         },
@@ -136,10 +144,16 @@
         },
         {
             "type": "terminal",
-						"format": "{pretty-name}",
+						"format": "{pretty-name}{?version} {version}{?}",
             "key": "│ ├󰆍 ",
             "keyColor": "{{colors.secondary.default.hex}}"
         },
+				{
+					"type": "terminalfont",
+					"format": "{name}{?size} {size}pt{?}",
+					"key": "│ ├󰛖 ",
+          "keyColor": "{{colors.secondary.default.hex}}"
+				},
         {
             "type": "lm",
 						"format": "{pretty-name}",
@@ -153,7 +167,7 @@
         },
 				{
             "type": "editor",
-						"format": "{name}",
+						"format": "{name}{?version} {version}{?}",
 						"key": "│ ├󰷈 ",
             "keyColor": "{{colors.secondary.default.hex}}"
 				},
@@ -193,6 +207,11 @@
             "key": "├ ›  DateTime ",
             "keyColor": "{{colors.tertiary.default.hex}}"
         },
+				{
+					"type": "locale",
+					"key": "├ ›  Locale   ",
+          "keyColor": "{{colors.tertiary.default.hex}}"
+				},
         {
             "type": "custom",
             "format": "\u001b[90m╰────────────────────────────────────────────────────────────────────────────────╯"
