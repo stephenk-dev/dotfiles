@@ -10,7 +10,6 @@ config config status.showUntrackedFiles no
 
 ## Download major packages
 sudo pacman -S --needed \
-	yay \
 	flatpak \
 	zen-browser \
 	vesktop-bin \
@@ -39,9 +38,12 @@ sudo pacman -S --needed \
 	mpv \
 	umbriel
 
+## Downloading yay
+git clone https://aur.archlinux.org/yay.git
+makepkg -si
 
 yay -S --needed \
 	oh-my-posh \
 	sddm-silent-theme \
 	cliamp \
-	millenium
+	millennium

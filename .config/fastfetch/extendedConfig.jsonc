@@ -54,7 +54,7 @@
         },
 				{
 					"type": "physicalmemory",
-					"format": "{size}{?type}{?max-speed} | {type}-{max-speed}{?}{?}{?form-factor} | {form-factor}{?}{?vendor} | {vendor}{?part-number} {part-number}{?}{?}",
+					"format": "{size}{?type}{?max-speed} {type}-{max-speed}{?}{?}{?form-factor} | {form-factor}{?}{?vendor} | {vendor}{?part-number} {part-number}{?}{?}",
 					"key": "│{index}",
           "keyColor": "#ef9b27"
 				},
